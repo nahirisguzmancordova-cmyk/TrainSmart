@@ -1,0 +1,61 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block head %}
+    <link href="{% static 'user/css/style_user.css' %}" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="{% static 'manage_post/categories/css/article_category.css' %}">
+{% endblock %}
+
+{% block content %}
+    <h1>Perfil de Usuario</h1>
+
+    {% if user.profile %}
+        <div class="profile-container">
+            {% if request.user.profile.photo %}
+    <img src="{{ request.user.profile.photo.url }}" alt="Foto de perfil">
+{% else %}
+    <img src="{% static 'user/img/default.png' %}" alt="Foto por defecto">
+{% endif %}
+            <h2>{{ request.user.profile.full_name }}</h2>
+            <p><strong>Profesión:</strong> {{ request.user.profile.profession }}</p>
+            <p>{{ request.user.profile.about }}</p>
+
+            <div class="social-links">
+                <a href="{{ request.user.profile.facebook }}">Facebook</a>
+                <a href="{{ request.user.profile.twitter }}">Twitter</a>
+                <a href="{{ request.user.profile.linkedin }}">LinkedIn</a>
+            </div>
+        </div>
+
+        {% if posts %}
+            <h3>Artículos publicados</h3>
+            <div class="articles">
+                {% for article in posts %}
+                    <div class="article-card">
+                        <img src="{{ article.image.url }}" alt="Imagen del artículo">
+                        <a href="{% url 'post' article.slug %}">
+                            <h4>{{ article.title|truncatewords:"11" }}</h4>
+                        </a>
+                        <p>{{ article.introduction|truncatewords:"20" }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% else %}
+        {% if request.user == user %}
+            <h2 class="alert-session">
+                Usted no tiene ningún perfil,
+                <a href="{% url 'edit_user' %}">Clic aquí</a> para crear uno nuevo
+            </h2>
+        {% else %}
+            <h2 class="alert-session">El usuario no ha creado un perfil</h2>
+        {% endif %}
+    {% endif %}
+{% endblock %}
+
+
+
+
+
+
+

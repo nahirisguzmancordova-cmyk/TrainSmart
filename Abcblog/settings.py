@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'manage_post.apps.ManagePostConfig',
     'user.apps.UserConfig',
     'ckeditor',
+    'rest_framework',
     'django_cleanup.apps.CleanupConfig',
 ]
 X_FRAME_OPTIONS = "SAMEORIGIN"

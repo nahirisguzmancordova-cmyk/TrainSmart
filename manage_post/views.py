@@ -4,6 +4,11 @@ from django.views.generic.edit import FormMixin
 from manage_post.models import Article, Category
 from manage_post.forms import CommentForm
 ##
+from rest_framework import generics
+from .models import Article, Category, Rating
+from .serializers import ArticleSerializer, CategorySerializer, RatingSerializer
+
+##
 from django.urls import reverse_lazy
 from django.views.generic.edit import CreateView
 from .models import Rating
@@ -87,3 +92,24 @@ class RatingCreateView(CreateView):
     def get_success_url(self):
         # Redirige al detalle del artículo usando el name 'post'
         return reverse_lazy('post', kwargs={'slug': self.object.article.slug})
+
+
+# API para listar y crear artículos
+class ArticleListCreateAPI(generics.ListCreateAPIView):
+    queryset = Article.objects.filter(status=True)
+    serializer_class = ArticleSerializer
+
+# API para detalle de un artículo
+class ArticleDetailAPI(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Article.objects.all()
+    serializer_class = ArticleSerializer
+
+# API para categorías
+class CategoryListCreateAPI(generics.ListCreateAPIView):
+    queryset = Category.objects.all()
+    serializer_class = CategorySerializer
+
+# API para ratings
+class RatingListCreateAPI(generics.ListCreateAPIView):
+    queryset = Rating.objects.all()
+    serializer_class = RatingSerializer

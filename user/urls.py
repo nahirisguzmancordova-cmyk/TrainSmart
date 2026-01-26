@@ -1,7 +1,7 @@
 from django.urls import path
 from user import views
 from django.contrib.auth.views import LogoutView, PasswordResetCompleteView, PasswordResetView, PasswordResetDoneView, PasswordResetConfirmView
-
+from .views import UserListView, ProfileListCreateView
 from user.views import ViewProfile
 
 urlpatterns = [
@@ -22,5 +22,13 @@ urlpatterns = [
         template_name='password/password_reset_confirm.html'
     ), name='password_reset_confirm'),
     path('reset/done/', PasswordResetCompleteView.as_view(), name='password_reset_complete'),
+# API
+    path('api/users/', UserListView.as_view(), name='user-list'),
+    path('api/profiles/', ProfileListCreateView.as_view(), name='profile-list-create'),
 
 ]
+from django.urls import path
+from .views import UserListView, ProfileListCreateView
+
+
+

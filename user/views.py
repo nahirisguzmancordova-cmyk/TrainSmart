@@ -6,6 +6,11 @@ from django.views.generic import CreateView, TemplateView, DeleteView, DetailVie
 from django.contrib.auth.views import LoginView, PasswordChangeView
 from user.forms import SignUpForm, LoginForm, UserForm, ProfileForm, PasswordChangingForm
 from user.models import Profile
+##
+from rest_framework import generics
+from .models import User, Profile
+from .serializers import UserSerializer, ProfileSerializer
+
 from manage_post.models import Article
 from django.contrib.auth import get_user_model
 User = get_user_model()
@@ -22,7 +27,6 @@ class ViewProfile(DetailView):
         # Artículos publicados por este usuario
         context['posts'] = Article.objects.filter(user=self.object).order_by('-id')
         return context
-
 
 class SignUpView(CreateView):
     form_class = SignUpForm
@@ -98,3 +102,11 @@ class PasswordsChangeView(LoginRequiredMixin, PasswordChangeView):
     form_class = PasswordChangingForm
     success_url = reverse_lazy('index')
 
+# API
+class UserListView(generics.ListAPIView):
+    queryset = User.objects.all()
+    serializer_class = UserSerializer
+
+class ProfileListCreateView(generics.ListCreateAPIView):
+    queryset = Profile.objects.all()
+    serializer_class = ProfileSerializer
